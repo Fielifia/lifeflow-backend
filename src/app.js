@@ -43,8 +43,11 @@ await connectDatabase()
 await seedIfEmpty()
 
 // --- Middleware ---
-const allowedOrigins = process.env.CLIENT_URLS.split(',')
-
+const allowedOrigins = (process.env.CLIENT_URLS ?? '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+  
 app.use(
   cors({
     origin: allowedOrigins,
